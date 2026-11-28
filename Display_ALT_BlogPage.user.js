@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Display ALT BlogPage
 // @namespace        http://tampermonkey.net/
-// @version        0.8
+// @version        0.9
 // @description        ブログ記事の画像にマウスホバーでALTを表示
 // @author        Ameba Blog User
 // @match        https://ameblo.jp/*
@@ -51,14 +51,14 @@ function set_env(){
     let sw=
         '<button class="alt_sw"></button>'+
         '<style>'+
-        '._dXNsNzyk { position: relative; }'+
+        'div[class="_+K8nLJeb"] { position: relative; }'+
         '.alt_sw { position: absolute; top: 8px; left: 8px; width: 14px; height: 25px; '+
         'border: none; background: #cbe8ef; }'+
         '.alt_sw.active { background: red; }'+
         '.alt_sw.active_me { background: #56caff; }'+
         '</style>';
 
-    let login_menu=document.querySelector('._cYUCZzXl'); // ログインしないと無効
+    let login_menu=document.querySelector('button[class="_ZI4Sx+Pb"]'); // ログインしないと無効
     if(login_menu){
         if(!document.querySelector('.alt_sw')){
             login_menu.insertAdjacentHTML('beforebegin', sw); }}
@@ -173,7 +173,7 @@ function skin_type(){
 function is_my_bog(){
     let userID=location.pathname.split('/')[1];
 
-    let Luser=document.querySelector('._5eamczd_');
+    let Luser=document.querySelector('._uw4Sls0X');
     if(Luser){
         let LuserID=Luser.textContent;
         if(LuserID==userID){
